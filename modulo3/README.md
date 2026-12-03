@@ -2,6 +2,8 @@
 
 Entregable del Módulo 3. Archivo: [`ventas_tech_db.sql`](./ventas_tech_db.sql).
 
+Las pre-entregas posteriores del proyecto RetailPro que reutilizan este esquema (`Ventas_Tech_DB`) también viven en esta carpeta: Pre-entrega 4 ([`m4_consultas_negocio.sql`](./m4_consultas_negocio.sql)) y Pre-entrega 5 ([`m5_consultas_joins.sql`](./m5_consultas_joins.sql)).
+
 ## Motor utilizado
 
 SQL Server, probado en SQL Server Management Studio (SSMS). Declarado en la primera línea del script (`-- Motor utilizado: SQL Server (SSMS)`).

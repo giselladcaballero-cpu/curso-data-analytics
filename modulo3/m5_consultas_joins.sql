@@ -30,9 +30,9 @@ INNER JOIN productos p  ON v.id_producto = p.id_producto
 INNER JOIN categorias cat ON p.id_categoria = cat.id_categoria
 ORDER BY v.fecha_venta;
 GO
--- Hallazgo: la vista combina los datos de las 4 tablas del Checkpoint en
--- una sola fila por venta; cada registro ya trae ciudad del cliente y
--- categoría del producto, listo para agrupar o filtrar en Power BI.
+-- Hallazgo: la vista devuelve las 10 ventas del período, por $6.444
+-- facturados en total. Agrupando por ciudad, Buenos Aires concentra
+-- $2.640 (~41% del total), la mayor participación de todas las ciudades.
 
 
 -- === CONSULTA 2: Clientes sin ventas (LEFT JOIN) ===
@@ -47,9 +47,9 @@ FROM clientes c
 LEFT JOIN ventas v ON c.id_cliente = v.id_cliente
 WHERE v.id_venta IS NULL;
 GO
--- Hallazgo: 0 de los 5 clientes registrados quedan sin ninguna compra en
--- esta muestra; los 5 ya tienen al menos una venta, así que CRM no tiene
--- hoy ningún cliente inactivo para reactivar con estos datos.
+-- Hallazgo: 1 de los 6 clientes registrados (Jorge Medina, ~17% de la
+-- base) no tiene ninguna compra desde que se registró el 2024-03-20; es
+-- el único caso que CRM tiene para contactar con una campaña de activación.
 
 
 -- === CONSULTA 3: Productos sin ventas (LEFT JOIN) ===
@@ -65,9 +65,9 @@ INNER JOIN categorias cat ON p.id_categoria = cat.id_categoria
 LEFT JOIN ventas v ON p.id_producto = v.id_producto
 WHERE v.id_venta IS NULL;
 GO
--- Hallazgo: 0 de los 6 productos del catálogo quedan sin ventas en esta
--- muestra; los 6 tuvieron movimiento en el período, por lo que el área de
--- producto no tiene, por ahora, ningún artículo estancado para dar de baja.
+-- Hallazgo: 1 de los 7 productos del catálogo (Webcam HD 1080p, ~14% del
+-- catálogo) no registra ninguna venta en el período; es el único artículo
+-- que el área de producto tendría que revisar o promocionar por falta de movimiento.
 
 
 -- === CONSULTA 4: Consolidado por canal (UNION ALL) ===

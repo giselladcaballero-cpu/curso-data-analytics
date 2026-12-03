@@ -28,8 +28,8 @@ SQL Server, probado en SQL Server Management Studio (SSMS). Declarado en la prim
 | FK `ventas → clientes` y `ventas → productos` | Líneas 54-55 | ✅ |
 | Columnas NOT NULL sin nulos | Todos los `INSERT` traen valor en cada columna `NOT NULL` | ✅ |
 | `DECIMAL(10,2)` para precios, nunca `FLOAT` | `precio` y `precio_unitario` son `DECIMAL(10,2)` (líneas 46 y 57) | ✅ |
-| 25 registros cargados (4+5+6+10) | 4 categorías, 5 clientes, 6 productos, 10 ventas (Sección 3) | ✅ |
-| Validación devuelve 4, 5, 6 y 10 filas | 4 `SELECT` en la Sección 4, con el conteo esperado comentado en cada línea | ✅ |
+| 27 registros cargados (4+6+7+10) | 4 categorías, 6 clientes, 7 productos, 10 ventas (Sección 3) | ✅ |
+| Validación devuelve 4, 6, 7 y 10 filas | 4 `SELECT` en la Sección 4, con el conteo esperado comentado en cada línea | ✅ |
 | Script repetible (correr 2 veces sin error) | DROP con `IF EXISTS` + orden correcto → probado localmente, ver evidencia abajo | ✅ |
 
 ## Evidencia de ejecución (resultado esperado)
@@ -38,9 +38,11 @@ Al correr la Sección 4 contra los datos de la Sección 3, los `SELECT` devuelve
 
 ```
 SELECT * FROM categorias;   -- 4 filas  (Computación, Accesorios, Audio, Almacenamiento)
-SELECT * FROM clientes;     -- 5 filas  (María López, Carlos Ruiz, Ana Gómez, Pedro Sanz, Laura Torres)
-SELECT * FROM productos;    -- 6 filas  (Laptop Pro 15, Mouse Inalámbrico, Monitor 4K 27, Auriculares BT Pro, SSD Externo 1TB, Teclado Mecánico)
+SELECT * FROM clientes;     -- 6 filas  (María López, Carlos Ruiz, Ana Gómez, Pedro Sanz, Laura Torres, Jorge Medina)
+SELECT * FROM productos;    -- 7 filas  (Laptop Pro 15, Mouse Inalámbrico, Monitor 4K 27, Auriculares BT Pro, SSD Externo 1TB, Teclado Mecánico, Webcam HD 1080p)
 SELECT * FROM ventas;       -- 10 filas (ids 1 a 10, fechas 2024-03-05 a 2024-03-15)
 ```
+
+Jorge Medina (cliente) y Webcam HD 1080p (producto) se agregaron sin ventas asociadas a propósito, como casos de inactividad real para las consultas LEFT JOIN de la Pre-entrega 5 (`m5_consultas_joins.sql`).
 
 Corrida dos veces seguidas: la segunda ejecución primero elimina las 4 tablas (Sección 1) y las vuelve a crear y cargar de forma idéntica, sin ningún error de FK ni de duplicado de PK.

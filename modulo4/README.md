@@ -62,7 +62,30 @@ La consulta intermedia `VENTAS_EXPORT` se dejó con la carga deshabilitada ("Hab
 - [`screenshots/04_transacciones_pasos_y_preview.jpg`](screenshots/04_transacciones_pasos_y_preview.jpg) — consulta `Transacciones`: columnas elegidas, 900 filas.
 - [`screenshots/05_modelo_datos_cargado_powerbi.jpg`](screenshots/05_modelo_datos_cargado_powerbi.jpg) — Power BI Desktop con ambas tablas (`Clientes` y `Transacciones`) cargadas sin errores en el panel de datos del informe.
 
-## 6. Resumen de criterios (checklist de la consigna)
+## 6. Impacto del tipado `Date` en el modelo
+
+Para verificar en la práctica que el tipado de `fecha_venta` como `Date` (sección 3.1) realmente habilita análisis temporal y no es solo un requisito formal, se armó un gráfico de líneas de "Suma de total_venta por Mes" en el lienzo del informe: al arrastrar `fecha_venta` al eje X, Power BI generó automáticamente la jerarquía de fecha (`Año` → `Trimestre` → `Mes` → `Día`, ver `screenshots/06_impacto_tipado_date_grafico_mensual.jpg`), algo que **solo está disponible cuando la columna es de tipo `Date`** — con texto, Power BI la habría tratado como una categoría más y no habría ofrecido ninguna jerarquía temporal ni la opción de perforar (drill down) por mes.
+
+Haciendo drill down hasta el nivel "Mes" se obtiene una serie temporal legible de la evolución mensual de ventas (eje X con `enero`, `febrero`, `marzo`, ... en orden cronológico real, no alfabético), lo que permite detectar a simple vista los meses de mayor y menor facturación. Si `fecha_venta` hubiera quedado como texto, el eje habría ordenado los meses alfabéticamente (`abril`, `agosto`, `diciembre`...) en lugar de cronológicamente, haciendo el gráfico inútil para el análisis.
+
+- [`screenshots/06_impacto_tipado_date_grafico_mensual.jpg`](screenshots/06_impacto_tipado_date_grafico_mensual.jpg) — gráfico de líneas de ventas por mes construido sobre `fecha_venta` (tipo `Date`), junto con el pozo "Eje X" mostrando la jerarquía `Año/Trimestre/Mes` que Power BI generó automáticamente a partir del tipo de dato.
+
+## 7. Conector alternativo: Google Sheets
+
+El origen de este ejercicio (`Ventas_export_legacy.xlsx`) se recibió como un archivo de Google Sheets y se decidió descargarlo como `.xlsx` para conectarlo con el conector **Libro de Excel**. Una alternativa, sin descargar el archivo, habría sido usar el conector **Web** apuntando a la URL de publicación de la hoja (`Archivo > Publicar en la Web` en Google Sheets, eligiendo formato CSV o XLSX), o el conector nativo de **Google Sheets** si estuviera disponible en la versión de Power BI Desktop utilizada.
+
+Diferencias relevantes entre ambos enfoques:
+
+| | Libro de Excel (archivo local) | Google Sheets / Web (URL publicada) |
+|---|---|---|
+| Actualización de datos | Manual: hay que volver a descargar el archivo y actualizar el origen cada vez que cambian los datos en la planilla | Automática al actualizar la consulta: Power BI vuelve a leer la URL publicada, trayendo los cambios hechos en Google Sheets sin pasos manuales |
+| Dependencia de conexión | Ninguna una vez descargado el archivo; funciona sin internet | Requiere que la hoja siga publicada y accesible por URL; si se despublica o cambia el link, la consulta falla |
+| Control de versión del origen | El archivo queda fijo en el momento de la descarga (snapshot) | Siempre refleja el estado más reciente de la hoja, lo que puede ser una ventaja o un riesgo si alguien edita la planilla sin avisar |
+| Configuración | Más simple: solo se indica una ruta de archivo | Requiere publicar la hoja con los permisos correctos y mantener la URL estable |
+
+Para este ejercicio se priorizó el conector de Excel porque el enunciado pedía trabajar sobre un archivo exportado ("legacy") y no sobre la planilla viva, pero en un escenario de actualización periódica del dashboard, el conector Web/Google Sheets sería preferible por evitar el paso manual de descarga.
+
+## 8. Resumen de criterios (checklist de la consigna)
 
 - ✅ Carga sin errores en Power BI Desktop (captura 05).
 - ✅ Todas las columnas con nombres descriptivos y en minúsculas/snake_case, sin nombres técnicos (`COD_CLI_001`, `FLG_ACT`, etc.).
@@ -70,3 +93,5 @@ La consulta intermedia `VENTAS_EXPORT` se dejó con la carga deshabilitada ("Hab
 - ✅ Sin filas completamente vacías ni duplicados en las tablas finales.
 - ✅ Nulos resueltos con un criterio justificado por columna (ver sección 3 y paso 8-11), no ignorados.
 - ✅ Separación en dos tablas independientes (`Clientes` y `Transacciones`) según el criterio de dependencia funcional descrito en la sección 4.
+- ✅ Impacto del tipado `Date` demostrado con un gráfico temporal real (sección 6).
+- ✅ Conector alternativo (Google Sheets/Web) documentado y comparado con el usado (sección 7).
